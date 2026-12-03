@@ -1,6 +1,6 @@
 import sys
 import math
-
+import time
 from cli import create_parser
 from calc.equation import solve
 from calc.stats import calculate_stats
@@ -10,6 +10,9 @@ from calc.arrays import (
     validate_array,
     validate_fill,
     fill_array,
+    validate_search,
+    validate_order,
+    binary_search,
 )
 from calc.sorting import METHODS
 
@@ -254,6 +257,21 @@ def write_array(values, path=None):
         print(text)
 
 
+def measure_time(name, operation, parameters):
+
+    start = time.perf_counter()
+
+    result = operation(*parameters)
+
+    elapsed = time.perf_counter() - start
+
+    print(
+        f"Время операции {name}: {elapsed:.6f} с",
+        file=sys.stderr
+    )
+
+    return result
+
 
 def handle_fill(args):
 
@@ -280,7 +298,11 @@ def handle_sort(args):
 
     descending = args.order == "desc"
 
-    method(values, descending)
+    measure_time(
+    f"sort ({args.method})",
+    method,
+    [values, descending]
+    )
 
     write_array(values, args.output)
 
@@ -289,9 +311,31 @@ def handle_sort(args):
     return 0
 
 
+
 def handle_search(args):
-    print("Команда search пока не реализована")
+
+    validate_search(args.value)
+
+    values = read_array(args.input)
+
+    validate_order(values)
+
+    index = binary_search(values, args.value)
+
+    if index is None:
+        print(
+            f"Значение {args.value} не найдено.",
+            file=sys.stderr
+        )
+        return 1
+
+    print(
+        f"Значение {args.value} имеет элемент "
+        f"с индексом {index + 1}."
+    )
+
     return 0
+
 
 
 HANDLERS = {

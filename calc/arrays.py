@@ -52,7 +52,6 @@ def validate_fill(count, low, high):
 
 
 def fill_array(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
-    """Создаёт массив случайных целых чисел."""
 
     random.seed(seed)
 
@@ -62,3 +61,41 @@ def fill_array(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
         values.append(random.randint(low, high))
 
     return values
+
+
+def validate_search(value):
+
+    if abs(value) > MAX_SEARCH:
+        raise ValueError(
+            f"искомое значение вне диапазона "
+            f"{-MAX_SEARCH}..{MAX_SEARCH}"
+        )
+
+
+def validate_order(values):
+
+    for i in range(len(values) - 1):
+        if values[i] > values[i + 1]:
+            raise ValueError(
+                "массив не упорядочен по возрастанию"
+            )
+
+
+def binary_search(values, target):
+
+    left = 0
+    right = len(values) - 1
+
+    while left <= right:
+        middle = (left + right) // 2
+
+        if values[middle] == target:
+            return middle
+
+        if values[middle] < target:
+            left = middle + 1
+
+        else:
+            right = middle - 1
+
+    return None
