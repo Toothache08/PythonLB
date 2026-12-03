@@ -1,5 +1,64 @@
+import random
 
 MIN_VALUE = -100
 MAX_VALUE = 100
 MAX_COUNT = 1_000_000
 MAX_SEARCH = 1000
+
+
+def validate_array(values):
+
+    if not 1 <= len(values) <= MAX_COUNT:
+        raise ValueError(
+            f"Количество элементов вне диапазона 1..{MAX_COUNT}"
+        )
+
+    for value in values:
+        if not isinstance(value, int):
+            raise ValueError(
+                f"Значение {value} не является целым числом"
+            )
+
+        if not MIN_VALUE <= value <= MAX_VALUE:
+            raise ValueError(
+                f"Значение {value} вне диапазона "
+                f"{MIN_VALUE}..{MAX_VALUE}"
+            )
+
+
+def validate_fill(count, low, high):
+
+    if not 1 <= count <= MAX_COUNT:
+        raise ValueError(
+            f"количество элементов вне диапазона 1..{MAX_COUNT}"
+        )
+
+    if not MIN_VALUE <= low <= MAX_VALUE:
+        raise ValueError(
+            f"минимальное значение вне диапазона "
+            f"{MIN_VALUE}..{MAX_VALUE}"
+        )
+
+    if not MIN_VALUE <= high <= MAX_VALUE:
+        raise ValueError(
+            f"максимальное значение вне диапазона "
+            f"{MIN_VALUE}..{MAX_VALUE}"
+        )
+
+    if low > high:
+        raise ValueError(
+            "минимальное значение больше максимального"
+        )
+
+
+def fill_array(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
+    """Создаёт массив случайных целых чисел."""
+
+    random.seed(seed)
+
+    values = []
+
+    for i in range(count):
+        values.append(random.randint(low, high))
+
+    return values

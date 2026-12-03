@@ -6,6 +6,12 @@ from calc.equation import solve
 from calc.stats import calculate_stats
 from calc.series import calculate_series, FORMULAS
 from calc.integrate import integrate
+from calc.arrays import (
+    validate_array,
+    validate_fill,
+    fill_array,
+)
+from calc.sorting import METHODS
 
 
 def handle_solve(args):
@@ -178,13 +184,108 @@ def handle_integrate(args):
     return 0
 
 
+def read_array(path=None):
+
+    if path is not None:
+        try:
+            with open(path, "r", encoding="utf-8-sig") as file:
+                text = file.read()
+        except (OSError, UnicodeError) as error:
+            raise ValueError(
+                f"Не удалось прочитать файл: {error}"
+            ) from error
+
+    else:
+        print(
+            "Введите целые числа. Для завершения "
+            "введите пустую строку.",
+            file=sys.stderr
+        )
+
+        lines = []
+
+        while True:
+            try:
+                line = input()
+            except EOFError:
+                break
+
+            if not line.strip():
+                break
+
+            lines.append(line)
+
+        text = " ".join(lines)
+
+    words = text.replace(",", " ").split()
+
+    values = []
+
+    for word in words:
+        try:
+            values.append(int(word))
+        except ValueError:
+            raise ValueError(
+                f"Значение {word} не является целым числом"
+            ) from None
+
+    validate_array(values)
+
+    return values
+
+
+def write_array(values, path=None):
+    text = " ".join(str(x) for x in values)
+
+    if path is not None:
+        try:
+            with open(path, "w", encoding="utf-8") as file:
+                file.write(text + "\n")
+        except OSError as error:
+            raise ValueError(
+                f"Не удалось записать файл: {error}"
+            ) from error
+
+        print(
+            f"Записано элементов: {len(values)} в файл {path}"
+        )
+
+    else:
+        print(text)
+
+
+
 def handle_fill(args):
-    print("Команда fill пока не реализована")
+
+    validate_fill(args.count, args.min, args.max)
+
+    values = fill_array(
+        args.count,
+        args.min,
+        args.max,
+        args.seed,
+    )
+
+    write_array(values, args.output)
+
     return 0
 
 
+
 def handle_sort(args):
-    print("Команда sort пока не реализована")
+
+    values = read_array(args.input)
+
+    method = METHODS[args.method]
+
+    descending = args.order == "desc"
+
+    method(values, descending)
+
+    write_array(values, args.output)
+
+    print("Массив отсортирован.")
+
     return 0
 
 
