@@ -178,6 +178,33 @@ def handle_integrate(args):
     return 0
 
 
+def handle_fill(args):
+    print("Команда fill пока не реализована")
+    return 0
+
+
+def handle_sort(args):
+    print("Команда sort пока не реализована")
+    return 0
+
+
+def handle_search(args):
+    print("Команда search пока не реализована")
+    return 0
+
+
+HANDLERS = {
+    "solve": handle_solve,
+    "stats": handle_stats,
+    "series": handle_series,
+    "integrate": handle_integrate,
+    "fill": handle_fill,
+    "sort": handle_sort,
+    "search": handle_search,
+}
+
+
+
 def main():
     parser = create_parser()
     args = parser.parse_args()
@@ -187,14 +214,8 @@ def main():
         return 0
 
     try:
-        if args.command == "solve":
-            return handle_solve(args)
-        if args.command == "stats":
-            return handle_stats(args)
-        if args.command == "series":
-            return handle_series(args)
-        if args.command == "integrate":
-            return handle_integrate(args)
+        return HANDLERS[args.command](args)
+
     except ValueError as error:
         print(f"ОШИБКА: {error}", file=sys.stderr)
         return 1

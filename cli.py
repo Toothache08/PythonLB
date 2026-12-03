@@ -1,5 +1,7 @@
 import argparse
 from calc.series import FORMULAS
+from calc.arrays import MIN_VALUE, MAX_VALUE
+from calc.sorting import METHODS
 
 
 def create_parser():
@@ -9,11 +11,14 @@ def create_parser():
         prog="mathtool",
         description=(
             "mathtool — консольная программа для математических вычислений.\n\n"
-            "Программа поддерживает четыре команды:\n"
+            "Программа поддерживает семь команд:\n"
             "  solve      — решение линейных и квадратных уравнений;\n"
             "  stats      — вычисление статистических показателей;\n"
             "  series     — вычисление суммы числового ряда;\n"
-            "  integrate  — численное интегрирование функций.\n\n"
+            "  integrate  — численное интегрирование функций;\n"
+            "  fill       — генерация массива случайных чисел;\n"
+            "  sort       — сортировка массива;\n"
+            "  search     — двоичный поиск элемента.\n\n"
             "Для получения подробной информации о команде используйте:\n"
             "  python mathtool.py ИМЯ_КОМАНДЫ --help"
         ),
@@ -195,4 +200,92 @@ def create_parser():
         required=True,
         help="количество шагов интегрирования"
     )
+
+    fill_parser = commands.add_parser(
+        "fill",
+        help="генерация массива случайных чисел",
+        allow_abbrev=False,
+    )
+
+    fill_parser.add_argument(
+        "-c", "--count",
+        type=int,
+        required=True,
+        help="количество элементов"
+    )
+
+    fill_parser.add_argument(
+        "--min",
+        type=int,
+        default=MIN_VALUE,
+        help="минимальное значение элемента"
+    )
+
+    fill_parser.add_argument(
+        "--max",
+        type=int,
+        default=MAX_VALUE,
+        help="максимальное значение элемента"
+    )
+
+    fill_parser.add_argument(
+        "--seed",
+        type=int,
+        help="начальное значение генератора"
+    )
+
+    fill_parser.add_argument(
+        "-o", "--output",
+        help="файл для сохранения массива"
+    )
+
+    sort_parser = commands.add_parser(
+        "sort",
+        help="сортировка массива целых чисел",
+        allow_abbrev=False,
+    )
+
+    sort_parser.add_argument(
+        "-m", "--method",
+        choices=METHODS.keys(),
+        required=True,
+        help="метод сортировки"
+    )
+
+    sort_parser.add_argument(
+        "--order",
+        choices=["asc", "desc"],
+        default="asc",
+        help="направление сортировки"
+    )
+
+    sort_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом"
+    )
+
+    sort_parser.add_argument(
+        "-o", "--output",
+        help="файл для сохранения результата"
+    )
+
+    # Двоичный поиск
+    search_parser = commands.add_parser(
+        "search",
+        help="двоичный поиск элемента массива",
+        allow_abbrev=False,
+    )
+
+    search_parser.add_argument(
+        "-v", "--value",
+        type=int,
+        required=True,
+        help="искомое целое число"
+    )
+
+    search_parser.add_argument(
+        "-i", "--input",
+        help="файл с отсортированным массивом"
+    )
+
     return parser
