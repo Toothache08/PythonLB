@@ -10,7 +10,6 @@ def calculate_stats(numbers):
     variance = sum((x - mean) ** 2 for x in numbers) / count
     std_dev = variance ** 0.5
 
-    # Стандартное отклонение выборки
     sample_std_dev = (
         (sum((x - mean) ** 2 for x in numbers) / (count - 1)) ** 0.5
         if count > 1 else None

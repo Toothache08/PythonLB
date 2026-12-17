@@ -13,6 +13,11 @@ def out_of_order(a, b, descending=False):
     return a > b
 
 
+def comes_before(a, b, descending=False):
+
+    return out_of_order(b, a, descending)
+
+
 def bubble_sort(values, descending=False):
 
     n = len(values)
