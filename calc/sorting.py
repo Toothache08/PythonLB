@@ -190,3 +190,50 @@ def merge_parts(values, left, middle, right, descending):
 
 
 METHODS["merge"] = merge
+
+
+def sift_down(values, i, size, descending):
+
+    while True:
+        selected = i
+
+        left = 2 * i + 1
+        right = 2 * i + 2
+
+        if left < size:
+            if comes_before(
+                values[selected], values[left], descending
+            ):
+                selected = left
+
+        if right < size:
+            if comes_before(
+                values[selected], values[right], descending
+            ):
+                selected = right
+
+        if selected == i:
+            return
+
+        values[i], values[selected] = (
+            values[selected], values[i]
+        )
+
+        i = selected
+
+
+def heap(values, descending=False):
+
+    n = len(values)
+
+    for i in range(n // 2 - 1, -1, -1):
+        sift_down(values, i, n, descending)
+
+    for end in range(n - 1, 0, -1):
+
+        values[0], values[end] = values[end], values[0]
+
+        sift_down(values, 0, end, descending)
+
+
+METHODS["heap"] = heap
