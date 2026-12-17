@@ -111,6 +111,7 @@ python mathtool.py search -v 43 -i example.txt
 
 Тест 10. Повторяемость генерации
 python mathtool.py fill -c 5 --seed 42
+python mathtool.py fill -c 5 --seed 42
 
 Ожидаемый результат обеих команд:
 63 -72 -94 89 -30
