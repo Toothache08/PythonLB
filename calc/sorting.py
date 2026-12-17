@@ -141,3 +141,52 @@ def quick_sort(values, left, right, descending):
 
 
 METHODS["quick"] = quick
+
+
+def merge(values, descending=False):
+
+    merge_sort(values, 0, len(values) - 1, descending)
+
+
+def merge_sort(values, left, right, descending):
+
+    if left >= right:
+        return
+
+    middle = (left + right) // 2
+
+    merge_sort(values, left, middle, descending)
+
+    merge_sort(values, middle + 1, right, descending)
+
+    merge_parts(values, left, middle, right, descending)
+
+
+def merge_parts(values, left, middle, right, descending):
+
+    result = []
+
+    i = left
+    j = middle + 1
+
+    while i <= middle and j <= right:
+
+        if comes_before(values[j], values[i], descending):
+            result.append(values[j])
+            j += 1
+        else:
+            result.append(values[i])
+            i += 1
+
+    while i <= middle:
+        result.append(values[i])
+        i += 1
+
+    while j <= right:
+        result.append(values[j])
+        j += 1
+
+    values[left:right + 1] = result
+
+
+METHODS["merge"] = merge
