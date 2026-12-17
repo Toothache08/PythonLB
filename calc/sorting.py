@@ -102,3 +102,42 @@ def counting_sort(values, descending=False):
 
 
 METHODS["counting"] = counting_sort
+
+
+def quick(values, descending=False):
+
+    quick_sort(values, 0, len(values) - 1, descending)
+
+
+def quick_sort(values, left, right, descending):
+
+    while left < right:
+
+        pivot = values[(left + right) // 2]
+
+        i = left
+        j = right
+
+        while i <= j:
+
+            while comes_before(values[i], pivot, descending):
+                i += 1
+
+            while comes_before(pivot, values[j], descending):
+                j -= 1
+
+            if i <= j:
+                values[i], values[j] = values[j], values[i]
+
+                i += 1
+                j -= 1
+
+        if j - left < right - i:
+            quick_sort(values, left, j, descending)
+            left = i
+        else:
+            quick_sort(values, i, right, descending)
+            right = j
+
+
+METHODS["quick"] = quick
