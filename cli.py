@@ -11,14 +11,16 @@ def create_parser():
         prog="mathtool",
         description=(
             "mathtool — консольная программа для математических вычислений.\n\n"
-            "Программа поддерживает семь команд:\n"
+            "Программа поддерживает девять команд:\n"
             "  solve      — решение линейных и квадратных уравнений;\n"
             "  stats      — вычисление статистических показателей;\n"
             "  series     — вычисление суммы числового ряда;\n"
             "  integrate  — численное интегрирование функций;\n"
             "  fill       — генерация массива случайных чисел;\n"
             "  sort       — сортировка массива;\n"
-            "  search     — двоичный поиск элемента.\n\n"
+            "  search     — двоичный поиск элемента;\n"
+            "  select     — поиск порядковой статистики;\n"
+            "  shuffle    — перемешивание массива.\n\n"
             "Для получения подробной информации о команде используйте:\n"
             "  python mathtool.py ИМЯ_КОМАНДЫ --help"
         ),
@@ -29,7 +31,9 @@ def create_parser():
             "  python mathtool.py series --func sqplus --terms 100\n"
             "  python mathtool.py series --func third --eps 0.0001\n"
             "  python mathtool.py integrate --func root "
-            "--from -5 --to 5 --steps 100\n\n"
+            "--from -5 --to 5 --steps 100\n"
+            "  python mathtool.py select -k 4 -i selection.txt --seed 1\n"
+            "  python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled.txt\n\n"
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
         allow_abbrev=False,
@@ -37,7 +41,6 @@ def create_parser():
 
     commands = parser.add_subparsers(dest="command")
 
-    # Решение уравнения
     solve_parser = commands.add_parser(
         "solve",
         help="решение линейных и квадратных уравнений",
@@ -63,7 +66,6 @@ def create_parser():
     solve_parser.add_argument("-a", help="коэффициент A")
     solve_parser.add_argument("-b", help="коэффициент B")
     solve_parser.add_argument("-c", help="коэффициент C")
-    # Статистика
     stats_parser = commands.add_parser(
         "stats",
         help="показатели числовой последовательности",
@@ -95,7 +97,7 @@ def create_parser():
         "--input",
         help="путь к файлу с числами"
     )
-    # Сумма ряда
+
     series_parser = commands.add_parser(
         "series",
         help="сумма числового ряда",
@@ -143,7 +145,7 @@ def create_parser():
         type=float,
         help="точность вычисления"
     )
-    # Численное интегрирование
+
     integrate_parser = commands.add_parser(
         "integrate",
         help="численное интегрирование",
@@ -286,6 +288,79 @@ def create_parser():
     search_parser.add_argument(
         "-i", "--input",
         help="файл с отсортированным массивом"
+    )
+
+
+    select_parser = commands.add_parser(
+        "select",
+        help="поиск порядковой статистики",
+        description=(
+            "Находит k-ю порядковую статистику массива "
+            "без полной сортировки.\n\n"
+            "Номер статистики начинается с 1.\n"
+            "Повторяющиеся элементы учитываются."
+        ),
+        epilog=(
+            "Примеры:\n"
+            "  python mathtool.py select -k 4 -i selection.txt --seed 1\n"
+            "  python mathtool.py select -k 1\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        allow_abbrev=False,
+    )
+
+    select_parser.add_argument(
+        "-k", "--rank",
+        type=int,
+        required=True,
+        help="номер порядковой статистики"
+    )
+
+    select_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом"
+    )
+
+    select_parser.add_argument(
+        "--seed",
+        type=int,
+        help="начальное значение генератора"
+    )
+
+    shuffle_parser = commands.add_parser(
+        "shuffle",
+        help="перемешивание массива",
+        description=(
+            "Перемешивает массив целых чисел "
+            "по алгоритму Фишера — Йетса.\n\n"
+            "Количество и значения элементов сохраняются.\n"
+            "При одинаковом массиве и seed результат "
+            "перемешивания воспроизводится."
+        ),
+        epilog=(
+            "Примеры:\n"
+            "  python mathtool.py shuffle -i selection.txt --seed 1\n"
+            "  python mathtool.py shuffle -i selection.txt "
+            "--seed 1 -o shuffled.txt\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        allow_abbrev=False,
+    )
+
+    shuffle_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом"
+    )
+
+    shuffle_parser.add_argument(
+        "-o", "--output",
+        help="файл для сохранения перемешанного массива"
+    )
+
+    shuffle_parser.add_argument(
+        "--seed",
+        type=int,
+        help="начальное значение генератора"
     )
 
     return parser

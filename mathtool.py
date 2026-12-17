@@ -13,7 +13,10 @@ from calc.arrays import (
     validate_search,
     validate_order,
     binary_search,
+    shuffle,
 )
+from calc.sorting import METHODS
+from calc.selection import statistic
 from calc.sorting import METHODS
 
 
@@ -336,6 +339,36 @@ def handle_search(args):
 
     return 0
 
+def handle_select(args):
+
+    values = read_array(args.input)
+
+    result = measure_time(
+        "select",
+        statistic,
+        [values, args.rank, args.seed]
+    )
+
+    print(f"Значение порядковой статистики: {result}")
+
+    return 0
+
+
+def handle_shuffle(args):
+
+    values = read_array(args.input)
+
+    measure_time(
+        "shuffle",
+        shuffle,
+        [values, args.seed]
+    )
+
+    write_array(values, args.output)
+
+    print("Массив перемешан.")
+
+    return 0
 
 
 HANDLERS = {
@@ -346,9 +379,9 @@ HANDLERS = {
     "fill": handle_fill,
     "sort": handle_sort,
     "search": handle_search,
+    "select": handle_select,
+    "shuffle": handle_shuffle,
 }
-
-
 
 def main():
     parser = create_parser()
